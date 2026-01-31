@@ -1,0 +1,7 @@
+{
+  "name": "EduPulse Pro - Student Management System",
+  "description": "A premium, production-ready Student Management System with a modern dashboard, student CRUD, attendance tracking, and marks management. Built with React, Tailwind, and Framer Motion.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
