@@ -10,7 +10,7 @@ import { SettingsPage } from './pages/SettingsPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { Login } from './pages/Login';
 import { Page, Student, AttendanceRecord, Marks, User } from './types';
-import { initialStudents } from './constants';
+import { initialAttendance, initialMarks, initialStudents } from './constants';
 import { StudentModal } from './components/StudentModal';
 
 const App: React.FC = () => {
@@ -39,8 +39,8 @@ const App: React.FC = () => {
     const storedMarks = localStorage.getItem('edu_marks');
 
     setStudents(storedStudents ? JSON.parse(storedStudents) : initialStudents);
-    setAttendance(storedAttendance ? JSON.parse(storedAttendance) : []);
-    setMarks(storedMarks ? JSON.parse(storedMarks) : []);
+    setAttendance(storedAttendance ? JSON.parse(storedAttendance) : initialAttendance);
+    setMarks(storedMarks ? JSON.parse(storedMarks) : initialMarks);
     
     setIsLoading(false);
   }, []);
@@ -79,10 +79,6 @@ const App: React.FC = () => {
     setStudents(prev => [student, ...prev]);
   };
 
-  const updateStudent = (updatedStudent: Student) => {
-    setStudents(prev => prev.map(s => s.id === updatedStudent.id ? updatedStudent : s));
-  };
-
   const deleteStudent = (id: string) => {
     if(window.confirm("Are you sure you want to delete this student?")) {
       setStudents(prev => prev.filter(s => s.id !== id));
@@ -106,7 +102,6 @@ const App: React.FC = () => {
         return <Students 
           students={students} 
           onAdd={() => setIsAdmissionModalOpen(true)} 
-          onUpdate={updateStudent} 
           onDelete={deleteStudent} 
         />;
       case Page.Attendance:
@@ -155,7 +150,7 @@ const App: React.FC = () => {
   }
 
   return (
-    <div className="flex min-h-screen bg-slate-950 text-slate-100 overflow-hidden font-jakarta">
+    <div className="flex min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-black text-slate-100 overflow-hidden font-jakarta">
       {/* Mobile Sidebar Overlay */}
       {isSidebarOpen && (
         <div 
