@@ -17,6 +17,14 @@ const data = [
   { name: 'Thu', count: 61 },
   { name: 'Fri', count: 55 },
   { name: 'Sat', count: 32 },
+  { name: 'Sun', count: 41 },
+];
+
+const systemActivity = [
+  { id: 'ACT-1024', action: 'New student registered', owner: 'Alex Thompson', time: '2 hours ago', status: 'Completed' },
+  { id: 'ACT-1025', action: 'Attendance sync', owner: 'Faculty CSE', time: '4 hours ago', status: 'Synced' },
+  { id: 'ACT-1026', action: 'Gradebook export', owner: 'Sarah Jenkins', time: 'Yesterday', status: 'Queued' },
+  { id: 'ACT-1027', action: 'Security audit', owner: 'System', time: '2 days ago', status: 'Verified' },
 ];
 
 export const Dashboard: React.FC<DashboardProps> = ({ students, attendance, onNewAdmission }) => {
@@ -148,29 +156,50 @@ export const Dashboard: React.FC<DashboardProps> = ({ students, attendance, onNe
          </div>
 
          <div className="lg:col-span-4 bg-slate-900/40 border border-slate-800/60 p-8 rounded-[2.5rem] backdrop-blur-sm">
-            <div className="flex items-center justify-between mb-8">
+            <div className="flex items-center justify-between mb-6">
               <h3 className="text-xl font-jakarta font-bold text-white tracking-tight">System Activity</h3>
               <button className="text-xs font-bold text-indigo-400 hover:text-indigo-300 transition-colors">View All</button>
             </div>
-            <div className="space-y-6">
-               {[1, 2, 3, 4].map(i => (
-                  <div key={i} className="flex gap-5 group cursor-pointer">
-                     <div className="relative shrink-0">
-                        <div className="w-11 h-11 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300">
-                          <CheckCircle className="w-5 h-5 text-indigo-400 group-hover:text-white" />
+            <div className="overflow-hidden rounded-2xl border border-slate-800/60 bg-slate-950/40">
+              <table className="w-full text-left">
+                <thead className="bg-slate-900/60">
+                  <tr>
+                    <th className="px-4 py-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Activity</th>
+                    <th className="px-4 py-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Owner</th>
+                    <th className="px-4 py-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Time</th>
+                    <th className="px-4 py-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest text-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/70">
+                  {systemActivity.map(item => (
+                    <tr key={item.id} className="hover:bg-slate-900/60 transition-colors">
+                      <td className="px-4 py-3">
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
+                            <CheckCircle className="w-4 h-4 text-indigo-400" />
+                          </div>
+                          <div>
+                            <p className="text-xs font-bold text-white">{item.action}</p>
+                            <p className="text-[10px] text-slate-500 font-medium">{item.id}</p>
+                          </div>
                         </div>
-                        {i !== 4 && <div className="absolute top-11 left-1/2 -translate-x-1/2 w-0.5 h-10 bg-slate-800"></div>}
-                     </div>
-                     <div className="pt-1">
-                        <p className="text-sm font-extrabold text-white group-hover:text-indigo-400 transition-colors">New student registered</p>
-                        <p className="text-xs text-slate-500 font-medium mt-0.5">Alex Thompson joined CSE</p>
-                        <div className="flex items-center gap-1.5 mt-2 text-slate-600">
+                      </td>
+                      <td className="px-4 py-3 text-xs font-semibold text-slate-300">{item.owner}</td>
+                      <td className="px-4 py-3 text-xs text-slate-500">
+                        <span className="inline-flex items-center gap-1.5">
                           <Clock className="w-3 h-3" />
-                          <span className="text-[10px] font-bold uppercase tracking-widest">2 HOURS AGO</span>
-                        </div>
-                     </div>
-                  </div>
-               ))}
+                          {item.time}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 text-right">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide">
+                          {item.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
          </div>
       </div>
